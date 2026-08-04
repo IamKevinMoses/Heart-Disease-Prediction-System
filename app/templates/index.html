@@ -1,0 +1,618 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | Heart Disease Prediction System
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="home-hero">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-7">
+
+            <div class="hero-content">
+
+                <span class="hero-badge">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                    AI-Powered Healthcare Decision Support
+
+                </span>
+
+                <h1 class="hero-title">
+
+                    Understand Heart Disease Risk with
+
+                    <span>
+                        Machine Learning
+                    </span>
+
+                </h1>
+
+                <p class="hero-subtitle">
+
+                    Enter patient clinical information and receive a
+                    probability-based heart disease risk assessment using
+                    a tuned XGBoost classification model.
+
+                </p>
+
+                <div class="hero-actions">
+
+                    {% if current_user.is_authenticated %}
+
+                        <a href="{{ url_for('main.prediction') }}"
+                           class="btn btn-primary btn-lg hero-primary-btn">
+
+                            <i class="fa-solid fa-stethoscope"></i>
+
+                            Start Risk Assessment
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{{ url_for('main.register') }}"
+                           class="btn btn-primary btn-lg hero-primary-btn">
+
+                            <i class="fa-solid fa-user-plus"></i>
+
+                            Create an Account
+
+                        </a>
+
+                        <a href="{{ url_for('main.login') }}"
+                           class="btn btn-outline-primary btn-lg">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+
+                            Login
+
+                        </a>
+
+                    {% endif %}
+
+                    <a href="{{ url_for('main.about') }}"
+                       class="btn btn-light btn-lg hero-secondary-btn">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Learn More
+
+                    </a>
+
+                </div>
+
+                <div class="hero-trust-row">
+
+                    <div>
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>
+
+                            <strong>630,000+</strong>
+
+                            Training records
+
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>
+
+                            <strong>0.95317</strong>
+
+                            Public ROC-AUC
+
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <span>
+
+                            <strong>Secure</strong>
+
+                            User accounts
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="hero-visual-card">
+
+                <div class="hero-visual-header">
+
+                    <div>
+
+                        <span class="status-indicator"></span>
+
+                        AI Assessment System
+
+                    </div>
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                </div>
+
+                <div class="heart-visual">
+
+                    <div class="heart-circle">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                    </div>
+
+                    <div class="pulse-line">
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+                <div class="assessment-preview">
+
+                    <div>
+
+                        <span>
+                            Clinical features
+                        </span>
+
+                        <strong>
+                            13
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Prediction model
+                        </span>
+
+                        <strong>
+                            XGBoost
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Output
+                        </span>
+
+                        <strong>
+                            Risk probability
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-info-message">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+
+                        Complete the clinical form to generate an immediate
+                        heart disease risk assessment.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Feature Section -->
+
+<section class="home-section">
+
+    <div class="section-heading text-center">
+
+        <span class="section-label">
+
+            Core Capabilities
+
+        </span>
+
+        <h2>
+
+            Intelligent and Accessible Risk Assessment
+
+        </h2>
+
+        <p>
+
+            The system combines machine learning, clinical inputs and
+            probability-based reporting in one secure platform.
+
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon-box feature-blue">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+                <h3>
+
+                    Machine Learning
+
+                </h3>
+
+                <p>
+
+                    Uses a tuned XGBoost classifier trained on a large
+                    structured heart disease dataset.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon-box feature-red">
+
+                    <i class="fa-solid fa-heart-circle-check"></i>
+
+                </div>
+
+                <h3>
+
+                    Clinical Inputs
+
+                </h3>
+
+                <p>
+
+                    Evaluates thirteen patient attributes including age,
+                    blood pressure, cholesterol and exercise response.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon-box feature-green">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <h3>
+
+                    Fast Assessment
+
+                </h3>
+
+                <p>
+
+                    Produces a probability-based result within seconds after
+                    the clinical form is submitted.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon-box feature-purple">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <h3>
+
+                    Saved Reports
+
+                </h3>
+
+                <p>
+
+                    Stores prediction history and allows users to review or
+                    download individual assessment reports.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- How It Works -->
+
+<section class="home-section how-it-works-section">
+
+    <div class="section-heading text-center">
+
+        <span class="section-label">
+
+            Simple Workflow
+
+        </span>
+
+        <h2>
+
+            How the System Works
+
+        </h2>
+
+        <p>
+
+            Complete four straightforward steps to receive an AI-supported
+            heart disease risk assessment.
+
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="workflow-card">
+
+                <span class="workflow-number">
+                    01
+                </span>
+
+                <div class="workflow-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <h3>
+                    Access Account
+                </h3>
+
+                <p>
+
+                    Register or log in securely to access the prediction
+                    system and personal assessment history.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="workflow-card">
+
+                <span class="workflow-number">
+                    02
+                </span>
+
+                <div class="workflow-icon">
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                </div>
+
+                <h3>
+                    Enter Information
+                </h3>
+
+                <p>
+
+                    Provide the required patient clinical measurements and
+                    medical indicators.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="workflow-card">
+
+                <span class="workflow-number">
+                    03
+                </span>
+
+                <div class="workflow-icon">
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                </div>
+
+                <h3>
+                    AI Processing
+                </h3>
+
+                <p>
+
+                    The trained XGBoost model processes the information and
+                    calculates a prediction probability.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="workflow-card">
+
+                <span class="workflow-number">
+                    04
+                </span>
+
+                <div class="workflow-icon">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                </div>
+
+                <h3>
+                    Review Assessment
+                </h3>
+
+                <p>
+
+                    View the predicted outcome, probability, risk level and
+                    general health recommendations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Call to Action -->
+
+<section class="home-cta-section">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-8">
+
+            <span class="cta-label">
+
+                Begin Your Assessment
+
+            </span>
+
+            <h2>
+
+                Make Clinical Risk Information Easier to Understand
+
+            </h2>
+
+            <p>
+
+                Use the system to generate a quick, structured and
+                probability-based heart disease assessment.
+
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-lg-end">
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('main.prediction') }}"
+                   class="btn btn-light btn-lg">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                    Start Prediction
+
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('main.register') }}"
+                   class="btn btn-light btn-lg">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Get Started
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Disclaimer -->
+
+<section class="medical-disclaimer">
+
+    <div class="disclaimer-icon">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+    </div>
+
+    <div>
+
+        <h3>
+
+            Medical Disclaimer
+
+        </h3>
+
+        <p>
+
+            This system is intended for educational and decision-support
+            purposes only. It does not provide a medical diagnosis and does
+            not replace examination, treatment or advice from a qualified
+            healthcare professional.
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

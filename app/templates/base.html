@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+        Heart Disease Prediction System
+        {% endblock %}
+
+    </title>
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand"
+            href="{{ url_for('main.home') }}"
+        >
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <span>
+
+                Heart Disease
+
+                <small>
+                    Prediction System
+                </small>
+
+            </span>
+
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarNav"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('main.home') }}"
+                    >
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('main.about') }}"
+                    >
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        About
+
+                    </a>
+
+                </li>
+
+                {% if current_user.is_authenticated %}
+
+                    {% if current_user.user_type == "admin" %}
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{{ url_for('main.admin_dashboard') }}"
+                            >
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                                Admin
+
+                            </a>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{{ url_for('main.dashboard') }}"
+                            >
+
+                                <i class="fa-solid fa-gauge"></i>
+
+                                Dashboard
+
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{{ url_for('main.prediction') }}"
+                        >
+
+                            <i class="fa-solid fa-stethoscope"></i>
+
+                            Predict
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{{ url_for('main.history') }}"
+                        >
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            History
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item user-badge">
+
+                        <span>
+
+                            <i class="fa-solid fa-user"></i>
+
+                            {{ current_user.first_name }}
+
+                            <small>
+
+                                {{ current_user.user_type|title }}
+
+                            </small>
+
+                        </span>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+                            class="btn btn-danger logout-btn"
+                            href="{{ url_for('main.logout') }}"
+                        >
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{{ url_for('main.login') }}"
+                        >
+
+                            Login
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+                            class="btn btn-primary ms-lg-3"
+                            href="{{ url_for('main.register') }}"
+                        >
+
+                            Register
+
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<main class="main-content">
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="alert alert-{{ category }} custom-alert alert-dismissible fade show"
+                        role="alert"
+                    >
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h5>
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    Heart Disease Prediction System
+
+                </h5>
+
+                <p>
+
+                    AI-Based Clinical Decision Support System
+                    developed using Machine Learning and Flask.
+
+                </p>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6>
+
+                    Project
+
+                </h6>
+
+                <p>
+
+                    CIS6005
+
+                </p>
+
+                <p>
+
+                    Computational Intelligence
+
+                </p>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6>
+
+                    Developer
+
+                </h6>
+
+                <p>
+
+                    Kevin Moses
+
+                </p>
+
+                <p>
+
+                    © 2026
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

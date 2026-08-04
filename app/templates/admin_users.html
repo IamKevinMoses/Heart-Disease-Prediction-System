@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block title %}
+User Management
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-users-section">
+
+    <!-- =====================================================
+                         PAGE HEADER
+    ====================================================== -->
+
+    <div class="admin-users-hero">
+
+        <div class="admin-users-hero-content">
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-users-gear"></i>
+                Administration Portal
+
+            </span>
+
+            <h1>
+                User Management
+            </h1>
+
+            <p>
+                View registered users, account roles, prediction activity
+                and registration details across the system.
+            </p>
+
+        </div>
+
+        <div class="admin-users-hero-action">
+
+            <a
+                href="{{ url_for('main.admin_dashboard') }}"
+                class="btn btn-outline-primary admin-users-back-btn"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         USER SUMMARY
+    ====================================================== -->
+
+    <div class="admin-users-summary-grid">
+
+        <article class="admin-users-summary-card">
+
+            <div class="admin-users-summary-icon admin-users-icon-blue">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Total Accounts
+                </span>
+
+                <strong>
+                    {{ users|length }}
+                </strong>
+
+                <small>
+                    Registered system users
+                </small>
+
+            </div>
+
+        </article>
+
+
+        <article class="admin-users-summary-card">
+
+            <div class="admin-users-summary-icon admin-users-icon-purple">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Account Management
+                </span>
+
+                <strong>
+                    Admin
+                </strong>
+
+                <small>
+                    Authorised administrative access
+                </small>
+
+            </div>
+
+        </article>
+
+
+        <article class="admin-users-summary-card">
+
+            <div class="admin-users-summary-icon admin-users-icon-green">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    User Activity
+                </span>
+
+                <strong>
+                    Active
+                </strong>
+
+                <small>
+                    Prediction records connected to users
+                </small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- =====================================================
+                         USERS TABLE
+    ====================================================== -->
+
+    <section class="admin-users-card">
+
+        <div class="admin-users-card-header">
+
+            <div>
+
+                <span>
+                    Account Directory
+                </span>
+
+                <h2>
+                    Registered Users
+                </h2>
+
+                <p>
+                    Review account information and the number of predictions
+                    submitted by each registered user.
+                </p>
+
+            </div>
+
+            <div class="admin-users-count">
+
+                <i class="fa-solid fa-address-book"></i>
+
+                <div>
+
+                    <strong>
+                        {{ users|length }}
+                    </strong>
+
+                    <span>
+                        Total users
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if users %}
+
+            <div class="admin-users-table-wrapper">
+
+                <table class="admin-users-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                User
+                            </th>
+
+                            <th>
+                                Email Address
+                            </th>
+
+                            <th>
+                                Account Type
+                            </th>
+
+                            <th>
+                                Predictions
+                            </th>
+
+                            <th>
+                                Joined
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                            <tr>
+
+                                <!-- USER -->
+
+                                <td data-label="User">
+
+                                    <div class="admin-users-profile">
+
+                                        <div class="admin-users-avatar">
+
+                                            {% if user.is_admin %}
+
+                                                <i class="fa-solid fa-user-shield"></i>
+
+                                            {% else %}
+
+                                                <i class="fa-solid fa-user"></i>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                        <div class="admin-users-profile-details">
+
+                                            <strong>
+                                                {{ user.full_name }}
+                                            </strong>
+
+                                            <span>
+                                                User ID #{{ user.id }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- EMAIL -->
+
+                                <td data-label="Email Address">
+
+                                    <div class="admin-users-email">
+
+                                        <i class="fa-regular fa-envelope"></i>
+
+                                        <span>
+                                            {{ user.email }}
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- ACCOUNT TYPE -->
+
+                                <td data-label="Account Type">
+
+                                    {% if user.is_admin %}
+
+                                        <span class="user-type-badge user-type-admin">
+
+                                            <i class="fa-solid fa-shield-halved"></i>
+                                            Administrator
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="user-type-badge user-type-user">
+
+                                            <i class="fa-solid fa-user"></i>
+                                            Standard User
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- PREDICTIONS -->
+
+                                <td data-label="Predictions">
+
+                                    <div class="admin-users-prediction-count">
+
+                                        <div class="admin-users-prediction-icon">
+
+                                            <i class="fa-solid fa-file-waveform"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ user.predictions|length }}
+                                            </strong>
+
+                                            <span>
+                                                Assessments
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- JOINED DATE -->
+
+                                <td data-label="Joined">
+
+                                    <div class="admin-users-date">
+
+                                        <span>
+
+                                            <i class="fa-regular fa-calendar"></i>
+
+                                            {{ user.created_at.strftime(
+                                                "%d %b %Y"
+                                            ) }}
+
+                                        </span>
+
+                                        <small>
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            {{ user.created_at.strftime(
+                                                "%I:%M %p"
+                                            ) }}
+
+                                        </small>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="admin-users-empty-state">
+
+                <div class="admin-users-empty-icon">
+
+                    <i class="fa-solid fa-users-slash"></i>
+
+                </div>
+
+                <span>
+                    No User Accounts
+                </span>
+
+                <h3>
+                    No users are currently registered
+                </h3>
+
+                <p>
+                    Registered user accounts will appear here once people
+                    create accounts in the system.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+                       INFORMATION NOTICE
+    ====================================================== -->
+
+    <div class="admin-users-notice">
+
+        <div class="admin-users-notice-icon">
+
+            <i class="fa-solid fa-lock"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Protected Account Information
+            </h3>
+
+            <p>
+                User account details should only be accessed for authorised
+                administrative and academic purposes. Do not disclose personal
+                information to unauthorised individuals.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

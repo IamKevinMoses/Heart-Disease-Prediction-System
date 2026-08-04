@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register | Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-container auth-container-wide">
+
+        <div class="auth-visual-panel">
+
+            <span class="auth-visual-label">
+                <i class="fa-solid fa-user-plus"></i>
+                New User Registration
+            </span>
+
+            <h1>
+                Create your account
+            </h1>
+
+            <p>
+                Register to access heart disease risk assessments, review your
+                prediction history and download individual reports.
+            </p>
+
+            <div class="auth-feature-list">
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div>
+                        <strong>Personal assessments</strong>
+                        <span>
+                            Submit your clinical information and receive an
+                            AI-generated heart disease risk result.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <div>
+                        <strong>Saved prediction history</strong>
+                        <span>
+                            Review your previous predictions from your personal
+                            dashboard.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <strong>Secure account recovery</strong>
+                        <span>
+                            Use your selected security question to recover your
+                            account if you forget your password.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-panel auth-register-panel">
+
+            <div class="auth-form-header">
+
+                <span class="section-label">
+                    New User
+                </span>
+
+                <h2>
+                    Create an account
+                </h2>
+
+                <p>
+                    Complete the form below to register for the heart disease
+                    prediction system.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="auth-form"
+                novalidate
+            >
+
+                {{ form.hidden_tag() }}
+
+
+                <div class="auth-form-row">
+
+                    <div class="auth-form-group">
+
+                        {{ form.first_name.label(class="auth-form-label") }}
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            {{ form.first_name(
+                                class="form-control auth-input",
+                                placeholder="Enter first name",
+                                autocomplete="given-name"
+                            ) }}
+
+                        </div>
+
+                        {% for error in form.first_name.errors %}
+
+                            <div class="form-error">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="auth-form-group">
+
+                        {{ form.last_name.label(class="auth-form-label") }}
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            {{ form.last_name(
+                                class="form-control auth-input",
+                                placeholder="Enter last name",
+                                autocomplete="family-name"
+                            ) }}
+
+                        </div>
+
+                        {% for error in form.last_name.errors %}
+
+                            <div class="form-error">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="auth-form-group">
+
+                    {{ form.email.label(class="auth-form-label") }}
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        {{ form.email(
+                            class="form-control auth-input",
+                            placeholder="Enter your email address",
+                            autocomplete="email"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.email.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="auth-form-row">
+
+                    <div class="auth-form-group">
+
+                        {{ form.password.label(class="auth-form-label") }}
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            {{ form.password(
+                                class="form-control auth-input",
+                                placeholder="Minimum 8 characters",
+                                autocomplete="new-password",
+                                id="register-password"
+                            ) }}
+
+                            <button
+                                type="button"
+                                class="auth-password-toggle"
+                                data-password-target="register-password"
+                                aria-label="Show or hide password"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                        {% for error in form.password.errors %}
+
+                            <div class="form-error">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="auth-form-group">
+
+                        {{ form.confirm_password.label(
+                            class="auth-form-label"
+                        ) }}
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            {{ form.confirm_password(
+                                class="form-control auth-input",
+                                placeholder="Repeat password",
+                                autocomplete="new-password",
+                                id="register-confirm-password"
+                            ) }}
+
+                            <button
+                                type="button"
+                                class="auth-password-toggle"
+                                data-password-target="register-confirm-password"
+                                aria-label="Show or hide password"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                        {% for error in form.confirm_password.errors %}
+
+                            <div class="form-error">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="auth-form-group">
+
+                    {{ form.security_question.label(
+                        class="auth-form-label"
+                    ) }}
+
+                    <div class="auth-input-wrapper auth-select-wrapper">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        {{ form.security_question(
+                            class="form-select auth-input auth-select"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.security_question.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="auth-form-group">
+
+                    {{ form.security_answer.label(
+                        class="auth-form-label"
+                    ) }}
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        {{ form.security_answer(
+                            class="form-control auth-input",
+                            placeholder="Enter your security answer",
+                            autocomplete="off"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.security_answer.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <small class="auth-field-help">
+                        Remember this answer. It will be required if you need
+                        to reset your password.
+                    </small>
+
+                </div>
+
+
+                {{ form.submit(
+                    class="btn btn-primary auth-submit-button"
+                ) }}
+
+            </form>
+
+
+            <div class="auth-divider">
+
+                <span>
+                    Already registered?
+                </span>
+
+            </div>
+
+
+            <p class="auth-switch-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('main.login') }}">
+                    Sign in
+                </a>
+
+            </p>
+
+
+            <div class="auth-security-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Choose a security question and answer that you can remember
+                    but that other people cannot easily guess.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const passwordButtons =
+                document.querySelectorAll(
+                    "[data-password-target]"
+                );
+
+            passwordButtons.forEach(
+                function (button) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const input =
+                                document.getElementById(
+                                    button.dataset.passwordTarget
+                                );
+
+                            if (!input) {
+                                return;
+                            }
+
+                            const icon =
+                                button.querySelector("i");
+
+                            if (input.type === "password") {
+
+                                input.type = "text";
+
+                                if (icon) {
+                                    icon.className =
+                                        "fa-solid fa-eye-slash";
+                                }
+
+                            } else {
+
+                                input.type = "password";
+
+                                if (icon) {
+                                    icon.className =
+                                        "fa-solid fa-eye";
+                                }
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="dashboard-hero">
+
+        <div>
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-house-medical"></i>
+                User Dashboard
+
+            </span>
+
+            <h1>
+                Welcome back, {{ current_user.first_name }}
+            </h1>
+
+            <p>
+                Start a new heart disease assessment or review your previously
+                generated prediction results.
+            </p>
+
+        </div>
+
+        <div class="dashboard-account-card">
+
+            <div class="dashboard-account-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Account Type
+                </span>
+
+                <strong>
+                    {{ current_user.user_type|title }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-stats-grid">
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon stat-icon-blue">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    AI Model
+                </span>
+
+                <strong>
+                    Tuned XGBoost
+                </strong>
+
+                <small>
+                    Binary classification model
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon stat-icon-green">
+
+                <i class="fa-solid fa-list-check"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Clinical Inputs
+                </span>
+
+                <strong>
+                    13 Features
+                </strong>
+
+                <small>
+                    Patient and diagnostic indicators
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon stat-icon-purple">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Assessment Type
+                </span>
+
+                <strong>
+                    Risk Prediction
+                </strong>
+
+                <small>
+                    Academic decision-support system
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-actions-grid">
+
+        <article class="dashboard-action-card dashboard-action-primary">
+
+            <div class="dashboard-action-content">
+
+                <div class="dashboard-action-icon">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+                <span>
+                    New Assessment
+                </span>
+
+                <h2>
+                    Start a Heart Disease Prediction
+                </h2>
+
+                <p>
+                    Enter patient clinical details and generate an AI-based
+                    probability estimate and risk level.
+                </p>
+
+                <a
+                    href="{{ url_for('main.prediction') }}"
+                    class="btn btn-light dashboard-action-button"
+                >
+
+                    <i class="fa-solid fa-arrow-right"></i>
+                    Start Prediction
+
+                </a>
+
+            </div>
+
+            <div class="dashboard-action-decoration">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+            </div>
+
+        </article>
+
+        <article class="dashboard-action-card dashboard-action-secondary">
+
+            <div class="dashboard-action-content">
+
+                <div class="dashboard-action-icon">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+                <span>
+                    Saved Assessments
+                </span>
+
+                <h2>
+                    Review Prediction History
+                </h2>
+
+                <p>
+                    Access predictions previously generated through your
+                    account and review their risk results.
+                </p>
+
+                <a
+                    href="{{ url_for('main.history') }}"
+                    class="btn btn-outline-primary dashboard-action-button"
+                >
+
+                    <i class="fa-solid fa-folder-open"></i>
+                    View History
+
+                </a>
+
+            </div>
+
+            <div class="dashboard-action-decoration">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <section class="dashboard-guide-card">
+
+        <div class="dashboard-guide-header">
+
+            <div class="dashboard-guide-icon">
+
+                <i class="fa-solid fa-route"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Assessment Process
+                </span>
+
+                <h2>
+                    How the Prediction System Works
+                </h2>
+
+                <p>
+                    Complete the assessment in three simple stages.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-steps">
+
+            <div class="dashboard-step">
+
+                <div class="dashboard-step-number">
+                    1
+                </div>
+
+                <div>
+
+                    <h3>
+                        Enter Clinical Data
+                    </h3>
+
+                    <p>
+                        Provide the required patient and diagnostic information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-step-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+            <div class="dashboard-step">
+
+                <div class="dashboard-step-number">
+                    2
+                </div>
+
+                <div>
+
+                    <h3>
+                        AI Risk Analysis
+                    </h3>
+
+                    <p>
+                        The XGBoost model processes the submitted clinical values.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-step-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+            <div class="dashboard-step">
+
+                <div class="dashboard-step-number">
+                    3
+                </div>
+
+                <div>
+
+                    <h3>
+                        Review the Result
+                    </h3>
+
+                    <p>
+                        View the predicted outcome, probability and recommendations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-notice">
+
+        <div class="dashboard-notice-icon">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Important Medical Notice
+            </h3>
+
+            <p>
+                This system provides an AI-based academic prediction and must
+                not be treated as a medical diagnosis. Users should consult a
+                qualified healthcare professional for clinical advice.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

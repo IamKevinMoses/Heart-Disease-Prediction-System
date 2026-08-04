@@ -1,0 +1,760 @@
+{% extends "base.html" %}
+
+{% block title %}
+Heart Disease Risk Assessment
+{% endblock %}
+
+{% block content %}
+
+<section class="prediction-section">
+
+    <div class="prediction-page-header">
+
+        <div>
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+                AI Risk Assessment
+
+            </span>
+
+            <h1>
+                Heart Disease Risk Assessment
+            </h1>
+
+            <p>
+                Enter the patient's clinical information below. The trained
+                XGBoost model will analyse the inputs and generate a
+                probability-based heart disease risk assessment.
+            </p>
+
+        </div>
+
+        <div class="prediction-header-badge">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <span>
+                Clinical decision support
+                <small>13 required features</small>
+            </span>
+
+        </div>
+
+    </div>
+
+    <form method="POST" novalidate class="prediction-form">
+
+        {{ form.hidden_tag() }}
+
+        <!-- Patient Information -->
+
+        <section class="assessment-form-card">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Section 01
+                    </span>
+
+                    <h2>
+                        Patient Information
+                    </h2>
+
+                    <p>
+                        Basic demographic information used by the prediction model.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.age.label }}
+
+                        <span class="field-hint">
+                            Years
+                        </span>
+
+                    </div>
+
+                    <div class="input-with-icon">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        {{ form.age(
+                            class="form-control",
+                            placeholder="Example: 55"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        Enter the patient's age in completed years.
+                    </small>
+
+                    {% for error in form.age.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.sex.label }}
+
+                    </div>
+
+                    <div class="radio-card-group">
+
+                        {% for option in form.sex %}
+
+                            <label class="radio-card-option">
+
+                                {{ option() }}
+
+                                <span class="radio-card-content">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <span>
+                                        {{ option.label.text }}
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% for error in form.sex.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Clinical Measurements -->
+
+        <section class="assessment-form-card">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon form-section-icon-red">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Section 02
+                    </span>
+
+                    <h2>
+                        Clinical Measurements
+                    </h2>
+
+                    <p>
+                        Enter measured cardiovascular and laboratory values.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.blood_pressure.label }}
+
+                        <span class="field-hint">
+                            mmHg
+                        </span>
+
+                    </div>
+
+                    <div class="input-with-icon">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                        {{ form.blood_pressure(
+                            class="form-control",
+                            placeholder="Example: 130"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        Resting systolic blood pressure.
+                    </small>
+
+                    {% for error in form.blood_pressure.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.cholesterol.label }}
+
+                        <span class="field-hint">
+                            mg/dL
+                        </span>
+
+                    </div>
+
+                    <div class="input-with-icon">
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                        {{ form.cholesterol(
+                            class="form-control",
+                            placeholder="Example: 245"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        Serum cholesterol measurement.
+                    </small>
+
+                    {% for error in form.cholesterol.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.maximum_heart_rate.label }}
+
+                        <span class="field-hint">
+                            bpm
+                        </span>
+
+                    </div>
+
+                    <div class="input-with-icon">
+
+                        <i class="fa-solid fa-heart-circle-bolt"></i>
+
+                        {{ form.maximum_heart_rate(
+                            class="form-control",
+                            placeholder="Example: 150"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        Maximum heart rate achieved during testing.
+                    </small>
+
+                    {% for error in form.maximum_heart_rate.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.st_depression.label }}
+
+                    </div>
+
+                    <div class="input-with-icon">
+
+                        <i class="fa-solid fa-wave-square"></i>
+
+                        {{ form.st_depression(
+                            class="form-control",
+                            placeholder="Example: 1.5",
+                            step="0.1"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        ST depression induced by exercise relative to rest.
+                    </small>
+
+                    {% for error in form.st_depression.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Diagnostic Indicators -->
+
+        <section class="assessment-form-card">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon form-section-icon-purple">
+
+                    <i class="fa-solid fa-file-waveform"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Section 03
+                    </span>
+
+                    <h2>
+                        Diagnostic Indicators
+                    </h2>
+
+                    <p>
+                        Select the patient's symptoms and diagnostic test findings.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.chest_pain_type.label }}
+
+                    </div>
+
+                    <div class="select-with-icon">
+
+                        <i class="fa-solid fa-lungs"></i>
+
+                        {{ form.chest_pain_type(
+                            class="form-select"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.chest_pain_type.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.resting_ecg.label }}
+
+                    </div>
+
+                    <div class="select-with-icon">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        {{ form.resting_ecg(
+                            class="form-select"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.resting_ecg.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.st_slope.label }}
+
+                    </div>
+
+                    <div class="select-with-icon">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        {{ form.st_slope(
+                            class="form-select"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.st_slope.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.number_of_vessels.label }}
+
+                    </div>
+
+                    <div class="select-with-icon">
+
+                        <i class="fa-solid fa-code-branch"></i>
+
+                        {{ form.number_of_vessels(
+                            class="form-select"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.number_of_vessels.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <div class="field-heading">
+
+                        {{ form.thallium.label }}
+
+                    </div>
+
+                    <div class="select-with-icon">
+
+                        <i class="fa-solid fa-microscope"></i>
+
+                        {{ form.thallium(
+                            class="form-select"
+                        ) }}
+
+                    </div>
+
+                    <small class="field-help">
+                        Select the result recorded from the thallium stress test.
+                    </small>
+
+                    {% for error in form.thallium.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Medical History -->
+
+        <section class="assessment-form-card">
+
+            <div class="form-section-header">
+
+                <div class="form-section-icon form-section-icon-green">
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Section 04
+                    </span>
+
+                    <h2>
+                        Medical History Indicators
+                    </h2>
+
+                    <p>
+                        Confirm relevant metabolic and exercise-related indicators.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.fasting_blood_sugar.label }}
+
+                    </div>
+
+                    <div class="radio-card-group">
+
+                        {% for option in form.fasting_blood_sugar %}
+
+                            <label class="radio-card-option">
+
+                                {{ option() }}
+
+                                <span class="radio-card-content">
+
+                                    <i class="fa-solid fa-vial"></i>
+
+                                    <span>
+                                        {{ option.label.text }}
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <small class="field-help">
+                        Indicates whether fasting blood sugar is above 120 mg/dL.
+                    </small>
+
+                    {% for error in form.fasting_blood_sugar.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <div class="field-heading">
+
+                        {{ form.exercise_angina.label }}
+
+                    </div>
+
+                    <div class="radio-card-group">
+
+                        {% for option in form.exercise_angina %}
+
+                            <label class="radio-card-option">
+
+                                {{ option() }}
+
+                                <span class="radio-card-content">
+
+                                    <i class="fa-solid fa-person-running"></i>
+
+                                    <span>
+                                        {{ option.label.text }}
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <small class="field-help">
+                        Indicates whether exercise induces chest pain.
+                    </small>
+
+                    {% for error in form.exercise_angina.errors %}
+
+                        <small class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Submission Area -->
+
+        <section class="prediction-submit-card">
+
+            <div class="prediction-submit-info">
+
+                <div class="prediction-submit-icon">
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>
+                        Ready to Generate the Assessment?
+                    </h2>
+
+                    <p>
+                        Confirm that all clinical values are accurate before
+                        submitting the form for AI processing.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                {{ form.submit(
+                    class="btn btn-primary prediction-button"
+                ) }}
+
+            </div>
+
+        </section>
+
+    </form>
+
+    <section class="medical-notice">
+
+        <div class="medical-notice-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Important Medical Notice
+            </h3>
+
+            <p>
+                This system provides an AI-based risk assessment for academic
+                and decision-support purposes. It does not replace medical
+                diagnosis, examination, treatment or advice from a qualified
+                healthcare professional.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

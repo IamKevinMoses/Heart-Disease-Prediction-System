@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}
+Verify Security Answer | Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-visual-panel">
+
+            <span class="auth-visual-label">
+
+                <i class="fa-solid fa-user-shield"></i>
+                Identity Verification
+
+            </span>
+
+            <h1>
+                Verify your identity
+            </h1>
+
+            <p>
+                Before allowing a password reset, we need to confirm your
+                identity using the security question you selected when creating
+                your account.
+            </p>
+
+            <div class="auth-feature-list">
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Answer your security question</strong>
+
+                        <span>
+                            Enter the exact answer you provided during account
+                            registration.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Secure verification</strong>
+
+                        <span>
+                            Your answer is securely verified before password
+                            recovery is allowed.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Password protection</strong>
+
+                        <span>
+                            This additional verification step helps protect your
+                            account from unauthorized access.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-panel">
+
+            <div class="auth-form-header">
+
+                <span class="section-label">
+
+                    Identity Verification
+
+                </span>
+
+                <h2>
+                    Security Question
+                </h2>
+
+                <p>
+                    Answer the security question below to continue with the
+                    password reset process.
+                </p>
+
+            </div>
+
+
+            <div class="auth-security-question-card">
+
+                <div class="auth-security-question-icon">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Your Security Question
+                    </span>
+
+                    <strong>
+
+                        {{ security_question }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="auth-form"
+                novalidate
+            >
+
+                {{ form.hidden_tag() }}
+
+                <div class="auth-form-group">
+
+                    {{ form.security_answer.label(
+                        class="auth-form-label"
+                    ) }}
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        {{ form.security_answer(
+                            class="form-control auth-input",
+                            placeholder="Enter your security answer",
+                            autocomplete="off"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.security_answer.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                {{ form.submit(
+                    class="btn btn-primary auth-submit-button"
+                ) }}
+
+            </form>
+
+
+            <div class="auth-security-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Make sure your answer matches the one you provided during
+                    registration.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

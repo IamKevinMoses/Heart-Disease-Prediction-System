@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction Details
+{% endblock %}
+
+{% block content %}
+
+<section class="details-section">
+
+    <div class="details-header-card">
+
+        <div>
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-file-medical"></i>
+                Medical Assessment Report
+
+            </span>
+
+            <h1>
+                Heart Disease Prediction Report
+            </h1>
+
+            <p>
+                Comprehensive assessment generated using the trained
+                XGBoost prediction model.
+            </p>
+
+        </div>
+
+        <div class="details-id-card">
+
+            <div>
+
+                <span>Assessment ID</span>
+
+                <strong>
+                    #{{ prediction.id }}
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>Date</span>
+
+                <strong>
+                    {{ prediction.created_at.strftime("%d %b %Y") }}
+                </strong>
+
+                <small>
+                    {{ prediction.created_at.strftime("%I:%M %p") }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="details-result-grid">
+
+        <div class="details-result-card">
+
+            <span>
+                Prediction
+            </span>
+
+            {% if prediction.prediction == "Heart Disease Present" %}
+
+                <h2 class="text-danger">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Heart Disease Present
+
+                </h2>
+
+            {% else %}
+
+                <h2 class="text-success">
+
+                    <i class="fa-solid fa-circle-check"></i>
+                    Heart Disease Absent
+
+                </h2>
+
+            {% endif %}
+
+        </div>
+
+        <div class="details-result-card">
+
+            <span>
+                Probability
+            </span>
+
+            <h2>
+
+                {{ "%.2f"|format(prediction.probability*100) }}%
+
+            </h2>
+
+            <div class="details-progress">
+
+                <div
+                    class="details-progress-fill"
+                    data-probability="{{ prediction.probability*100 }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+        <div class="details-result-card">
+
+            <span>
+                Risk Level
+            </span>
+
+            <h2>
+
+                <span
+                    class="risk-badge risk-{{ prediction.risk_level|lower }}"
+                >
+                    {{ prediction.risk_level }}
+                </span>
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="details-info-card">
+
+        <div class="details-card-title">
+
+            <i class="fa-solid fa-user"></i>
+
+            <div>
+
+                <span>
+                    Patient Information
+                </span>
+
+                <h2>
+                    Clinical Measurements
+                </h2>
+
+            </div>
+
+        </div>
+
+        <table class="details-table">
+
+            <tr>
+                <td>Age</td>
+                <td>{{ prediction.age }} Years</td>
+            </tr>
+
+            <tr>
+                <td>Sex</td>
+                <td>
+                    {% if prediction.sex == 1 %}
+                        Male
+                    {% else %}
+                        Female
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <td>Chest Pain Type</td>
+                <td>{{ prediction.chest_pain_type }}</td>
+            </tr>
+
+            <tr>
+                <td>Blood Pressure</td>
+                <td>{{ prediction.blood_pressure }} mmHg</td>
+            </tr>
+
+            <tr>
+                <td>Cholesterol</td>
+                <td>{{ prediction.cholesterol }} mg/dL</td>
+            </tr>
+
+            <tr>
+                <td>Fasting Blood Sugar</td>
+                <td>
+                    {% if prediction.fasting_blood_sugar == 1 %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <td>Resting ECG</td>
+                <td>{{ prediction.resting_ecg }}</td>
+            </tr>
+
+            <tr>
+                <td>Maximum Heart Rate</td>
+                <td>{{ prediction.maximum_heart_rate }}</td>
+            </tr>
+
+            <tr>
+                <td>Exercise Angina</td>
+                <td>
+                    {% if prediction.exercise_angina == 1 %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <td>ST Depression</td>
+                <td>{{ prediction.st_depression }}</td>
+            </tr>
+
+            <tr>
+                <td>ST Slope</td>
+                <td>{{ prediction.st_slope }}</td>
+            </tr>
+
+            <tr>
+                <td>Number of Vessels</td>
+                <td>{{ prediction.number_of_vessels }}</td>
+            </tr>
+
+            <tr>
+                <td>Thallium</td>
+                <td>{{ prediction.thallium }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <div class="details-recommendation-card">
+
+        <div class="details-card-title">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <div>
+
+                <span>
+                    Recommendations
+                </span>
+
+                <h2>
+                    Suggested Next Steps
+                </h2>
+
+            </div>
+
+        </div>
+
+        <ul class="recommendation-list">
+
+            {% for item in recommendations %}
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    {{ item }}
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <div class="details-footer-buttons">
+
+        <a
+            href="{{ url_for('main.history') }}"
+            class="btn btn-outline-primary"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to History
+
+        </a>
+
+        <a
+            href="{{ url_for(
+                'main.download_prediction_pdf',
+                prediction_id=prediction.id
+            ) }}"
+            class="btn btn-primary"
+        >
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            Download PDF
+
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    const progress=document.querySelector(".details-progress-fill");
+
+    if(progress){
+
+        progress.style.width=
+            progress.dataset.probability+"%";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

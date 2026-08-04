@@ -1,0 +1,619 @@
+{% extends "base.html" %}
+
+{% block title %}
+About | Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+    <div class="about-hero">
+
+        <div class="about-hero-content">
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-circle-info"></i>
+                About the Project
+
+            </span>
+
+            <h1>
+                Computational Intelligence for Heart Disease Prediction
+            </h1>
+
+            <p>
+                An academic machine learning system developed to estimate the
+                probability of heart disease using patient clinical and
+                diagnostic information.
+            </p>
+
+            <div class="about-hero-actions">
+
+                {% if current_user.is_authenticated %}
+
+                    <a
+                        href="{{ url_for('main.prediction') }}"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="fa-solid fa-stethoscope"></i>
+                        Start Prediction
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('main.dashboard') }}"
+                        class="btn btn-outline-primary"
+                    >
+
+                        <i class="fa-solid fa-gauge-high"></i>
+                        View Dashboard
+
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{{ url_for('main.register') }}"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="fa-solid fa-user-plus"></i>
+                        Create Account
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('main.login') }}"
+                        class="btn btn-outline-primary"
+                    >
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="about-hero-visual">
+
+            <div class="about-heart-visual">
+
+                <div class="about-heart-circle">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                </div>
+
+                <div class="about-visual-card about-visual-card-one">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <div>
+
+                        <span>
+                            Final Model
+                        </span>
+
+                        <strong>
+                            Tuned XGBoost
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="about-visual-card about-visual-card-two">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <div>
+
+                        <span>
+                            Evaluation Metric
+                        </span>
+
+                        <strong>
+                            ROC-AUC
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="about-overview-grid">
+
+        <article class="about-overview-card">
+
+            <div class="about-overview-icon">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+            <span>
+                Academic Module
+            </span>
+
+            <h2>
+                CIS6005
+            </h2>
+
+            <p>
+                Developed as part of the Computational Intelligence module.
+            </p>
+
+        </article>
+
+
+        <article class="about-overview-card">
+
+            <div class="about-overview-icon">
+
+                <i class="fa-solid fa-list-check"></i>
+
+            </div>
+
+            <span>
+                Model Inputs
+            </span>
+
+            <h2>
+                13 Features
+            </h2>
+
+            <p>
+                Uses patient and clinical indicators commonly associated with
+                heart disease risk.
+            </p>
+
+        </article>
+
+
+        <article class="about-overview-card">
+
+            <div class="about-overview-icon">
+
+                <i class="fa-solid fa-code-branch"></i>
+
+            </div>
+
+            <span>
+                Prediction Type
+            </span>
+
+            <h2>
+                Binary Classification
+            </h2>
+
+            <p>
+                Predicts whether heart disease is present or absent.
+            </p>
+
+        </article>
+
+    </div>
+
+
+    <section class="about-content-card">
+
+        <div class="about-section-heading">
+
+            <span>
+                Project Overview
+            </span>
+
+            <h2>
+                Purpose of the System
+            </h2>
+
+        </div>
+
+        <div class="about-text-grid">
+
+            <div>
+
+                <p>
+                    This application was developed as part of the CIS6005
+                    Computational Intelligence project. It applies machine
+                    learning to estimate the probability that heart disease is
+                    present based on clinical information entered by a user.
+                </p>
+
+                <p>
+                    The system provides a predicted outcome, probability value,
+                    risk classification and general recommendations. Registered
+                    users can also review previous assessments and download
+                    individual prediction reports.
+                </p>
+
+            </div>
+
+            <div class="about-purpose-panel">
+
+                <div class="about-purpose-item">
+
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                    <div>
+
+                        <strong>
+                            Clinical risk analysis
+                        </strong>
+
+                        <span>
+                            Processes submitted health indicators using the
+                            trained prediction model.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="about-purpose-item">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <div>
+
+                        <strong>
+                            Rapid predictions
+                        </strong>
+
+                        <span>
+                            Produces an assessment result shortly after the user
+                            submits the required information.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="about-purpose-item">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                    <div>
+
+                        <strong>
+                            Saved assessment records
+                        </strong>
+
+                        <span>
+                            Stores completed predictions for later review and
+                            report generation.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="about-content-card">
+
+        <div class="about-section-heading">
+
+            <span>
+                Model Development
+            </span>
+
+            <h2>
+                Algorithms Evaluated
+            </h2>
+
+            <p>
+                Several classification approaches were implemented and compared
+                before selecting the final model.
+            </p>
+
+        </div>
+
+        <div class="about-model-grid">
+
+            <article class="about-model-card">
+
+                <div class="about-model-icon">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                </div>
+
+                <h3>
+                    Logistic Regression
+                </h3>
+
+                <p>
+                    Used as an interpretable baseline classification model.
+                </p>
+
+            </article>
+
+
+            <article class="about-model-card">
+
+                <div class="about-model-icon">
+
+                    <i class="fa-solid fa-diagram-project"></i>
+
+                </div>
+
+                <h3>
+                    Decision Tree
+                </h3>
+
+                <p>
+                    Evaluated for rule-based and nonlinear classification.
+                </p>
+
+            </article>
+
+
+            <article class="about-model-card">
+
+                <div class="about-model-icon">
+
+                    <i class="fa-solid fa-tree"></i>
+
+                </div>
+
+                <h3>
+                    Random Forest
+                </h3>
+
+                <p>
+                    Tested as an ensemble of multiple decision trees.
+                </p>
+
+            </article>
+
+
+            <article class="about-model-card about-model-card-selected">
+
+                <div class="about-selected-label">
+
+                    <i class="fa-solid fa-star"></i>
+                    Selected Model
+
+                </div>
+
+                <div class="about-model-icon">
+
+                    <i class="fa-solid fa-rocket"></i>
+
+                </div>
+
+                <h3>
+                    Tuned XGBoost
+                </h3>
+
+                <p>
+                    Selected because it produced the strongest overall
+                    ROC-AUC performance during model evaluation.
+                </p>
+
+            </article>
+
+
+            <article class="about-model-card">
+
+                <div class="about-model-icon">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                </div>
+
+                <h3>
+                    Neural Network
+                </h3>
+
+                <p>
+                    Assessed for its ability to learn complex relationships.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section class="about-content-card">
+
+        <div class="about-section-heading">
+
+            <span>
+                System Workflow
+            </span>
+
+            <h2>
+                How a Prediction Is Generated
+            </h2>
+
+        </div>
+
+        <div class="about-workflow">
+
+            <article class="about-workflow-step">
+
+                <div class="about-workflow-number">
+                    1
+                </div>
+
+                <div class="about-workflow-icon">
+
+                    <i class="fa-solid fa-keyboard"></i>
+
+                </div>
+
+                <h3>
+                    Enter Clinical Data
+                </h3>
+
+                <p>
+                    The user provides the required patient and diagnostic
+                    information.
+                </p>
+
+            </article>
+
+
+            <div class="about-workflow-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+
+            <article class="about-workflow-step">
+
+                <div class="about-workflow-number">
+                    2
+                </div>
+
+                <div class="about-workflow-icon">
+
+                    <i class="fa-solid fa-gears"></i>
+
+                </div>
+
+                <h3>
+                    Model Processing
+                </h3>
+
+                <p>
+                    The submitted values are prepared and passed to the tuned
+                    XGBoost model.
+                </p>
+
+            </article>
+
+
+            <div class="about-workflow-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+
+            <article class="about-workflow-step">
+
+                <div class="about-workflow-number">
+                    3
+                </div>
+
+                <div class="about-workflow-icon">
+
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+
+                </div>
+
+                <h3>
+                    Review the Result
+                </h3>
+
+                <p>
+                    The system displays the prediction, probability, risk level
+                    and recommendations.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section class="about-developer-card">
+
+        <div class="about-developer-avatar">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+        </div>
+
+        <div class="about-developer-content">
+
+            <span>
+                Project Developer
+            </span>
+
+            <h2>
+                Kevin Moses
+            </h2>
+
+            <p>
+                Developed as an academic computational intelligence project
+                focused on machine learning model development, evaluation and
+                web application integration.
+            </p>
+
+        </div>
+
+        <div class="about-developer-badge">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+            <div>
+
+                <span>
+                    Project Area
+                </span>
+
+                <strong>
+                    Machine Learning and Flask
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="about-medical-notice">
+
+        <div class="about-medical-notice-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Important Medical Disclaimer
+            </h3>
+
+            <p>
+                This application was created for academic and decision-support
+                purposes. Its predictions do not represent a clinical diagnosis
+                and must not replace advice, testing or treatment provided by a
+                qualified healthcare professional.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-visual-panel">
+
+            <span class="auth-visual-label">
+                <i class="fa-solid fa-heart-pulse"></i>
+                Heart Disease Prediction
+            </span>
+
+            <h1>
+                Welcome back
+            </h1>
+
+            <p>
+                Sign in to access your dashboard, create a new heart disease
+                assessment, review previous predictions and download reports.
+            </p>
+
+            <div class="auth-feature-list">
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <strong>AI-powered assessment</strong>
+                        <span>
+                            Receive a heart disease risk prediction using the
+                            trained machine learning model.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <div>
+                        <strong>Prediction history</strong>
+                        <span>
+                            Review your previous assessment results whenever
+                            you need them.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="auth-feature-item">
+
+                    <div class="auth-feature-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+
+                    <div>
+                        <strong>Downloadable reports</strong>
+                        <span>
+                            Save individual assessment reports as PDF files.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-panel">
+
+            <div class="auth-form-header">
+
+                <span class="section-label">
+                    User Access
+                </span>
+
+                <h2>
+                    Sign in to your account
+                </h2>
+
+                <p>
+                    Enter your registered email address and password to
+                    continue.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="auth-form"
+                novalidate
+            >
+
+                {{ form.hidden_tag() }}
+
+
+                <div class="auth-form-group">
+
+                    {{ form.email.label(class="auth-form-label") }}
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        {{ form.email(
+                            class="form-control auth-input",
+                            placeholder="Enter your email address",
+                            autocomplete="email"
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.email.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="auth-form-group">
+
+                    <div class="auth-label-row">
+
+                        {{ form.password.label(class="auth-form-label") }}
+
+                        <a
+                            href="{{ url_for('main.forgot_password') }}"
+                            class="auth-forgot-link"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        {{ form.password(
+                            class="form-control auth-input",
+                            placeholder="Enter your password",
+                            autocomplete="current-password",
+                            id="login-password"
+                        ) }}
+
+                        <button
+                            type="button"
+                            class="auth-password-toggle"
+                            data-password-target="login-password"
+                            aria-label="Show or hide password"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                    {% for error in form.password.errors %}
+
+                        <div class="form-error">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ error }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                {{ form.submit(
+                    class="btn btn-primary auth-submit-button"
+                ) }}
+
+            </form>
+
+
+            <div class="auth-divider">
+
+                <span>
+                    New to the system?
+                </span>
+
+            </div>
+
+
+            <p class="auth-switch-text">
+
+                Do not have an account?
+
+                <a href="{{ url_for('main.register') }}">
+                    Create an account
+                </a>
+
+            </p>
+
+
+            <div class="auth-security-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Your account information is protected and used only for
+                    accessing your assessment records.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const passwordButtons =
+                document.querySelectorAll(
+                    "[data-password-target]"
+                );
+
+            passwordButtons.forEach(
+                function (button) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const input =
+                                document.getElementById(
+                                    button.dataset.passwordTarget
+                                );
+
+                            if (!input) {
+                                return;
+                            }
+
+                            const icon =
+                                button.querySelector("i");
+
+                            if (input.type === "password") {
+
+                                input.type = "text";
+
+                                if (icon) {
+                                    icon.className =
+                                        "fa-solid fa-eye-slash";
+                                }
+
+                            } else {
+
+                                input.type = "password";
+
+                                if (icon) {
+                                    icon.className =
+                                        "fa-solid fa-eye";
+                                }
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction Result
+{% endblock %}
+
+{% block content %}
+
+<section class="result-section">
+
+    <div class="result-page-header">
+
+        <div>
+
+            <span class="section-label">
+
+                <i class="fa-solid fa-chart-line"></i>
+                AI Assessment Result
+
+            </span>
+
+            <h1>
+                Heart Disease Prediction Result
+            </h1>
+
+            <p>
+                The assessment below was generated using the trained XGBoost
+                classification model and the clinical information entered
+                during the assessment.
+            </p>
+
+        </div>
+
+        <div class="result-reference">
+
+            <i class="fa-solid fa-file-medical"></i>
+
+            <span>
+                Assessment ID
+                <strong>#{{ prediction_record.id }}</strong>
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="result-overview-grid">
+
+        <div class="result-main-card">
+
+            {% if result["prediction_value"] == 1 %}
+
+                <div class="result-status-panel result-positive">
+
+                    <div class="result-status-icon">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="result-small-label">
+                            Model Prediction
+                        </span>
+
+                        <h2>
+                            {{ result["prediction_label"] }}
+                        </h2>
+
+                        <p>
+                            The model identified clinical patterns associated
+                            with the presence of heart disease.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="result-status-panel result-negative">
+
+                    <div class="result-status-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="result-small-label">
+                            Model Prediction
+                        </span>
+
+                        <h2>
+                            {{ result["prediction_label"] }}
+                        </h2>
+
+                        <p>
+                            The model did not identify strong clinical patterns
+                            associated with the presence of heart disease.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+            <div class="result-summary-grid">
+
+                <div class="result-summary-item">
+
+                    <div class="summary-icon summary-icon-blue">
+
+                        <i class="fa-solid fa-percent"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Heart Disease Probability
+                        </span>
+
+                        <strong>
+                            {{ result["probability_percentage"] }}%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="result-summary-item">
+
+                    <div class="summary-icon summary-icon-warning">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Risk Level
+                        </span>
+
+                        {% if result["risk_level"] == "Low" %}
+
+                            <strong class="risk-badge risk-low">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Low Risk
+                            </strong>
+
+                        {% elif result["risk_level"] == "Moderate" %}
+
+                            <strong class="risk-badge risk-moderate">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                Moderate Risk
+                            </strong>
+
+                        {% else %}
+
+                            <strong class="risk-badge risk-high">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                High Risk
+                            </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="result-summary-item">
+
+                    <div class="summary-icon summary-icon-purple">
+
+                        <i class="fa-solid fa-microchip"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Prediction Model
+                        </span>
+
+                        <strong>
+                            Tuned XGBoost
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="probability-card">
+
+                <div class="probability-card-header">
+
+                    <div>
+
+                        <span>
+                            Estimated Probability
+                        </span>
+
+                        <small>
+                            Probability assigned by the classification model
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        {{ result["probability_percentage"] }}%
+                    </strong>
+
+                </div>
+
+                <div class="probability-track">
+
+                    {% set probability = result["probability_percentage"]|float %}
+
+                    {% if result["risk_level"] == "Low" %}
+    {% set probability_class = "probability-low" %}
+{% elif result["risk_level"] == "Moderate" %}
+    {% set probability_class = "probability-moderate" %}
+{% else %}
+    {% set probability_class = "probability-high" %}
+{% endif %}
+
+<div class="probability-track">
+
+    <div
+        class="probability-fill {{ probability_class }}"
+        data-probability="{{ probability }}"
+    ></div>
+
+</div>
+
+                </div>
+
+                <div class="probability-scale">
+
+                    <span>0%</span>
+                    <span>50%</span>
+                    <span>100%</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside class="result-side-card">
+
+            <div class="result-side-header">
+
+                <div class="result-side-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Assessment Summary
+                    </span>
+
+                    <h3>
+                        Clinical Decision Support
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="result-info-list">
+
+                <div>
+
+                    <span>
+                        Assessment Number
+                    </span>
+
+                    <strong>
+                        #{{ prediction_record.id }}
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Model Type
+                    </span>
+
+                    <strong>
+                        Binary Classification
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Clinical Features
+                    </span>
+
+                    <strong>
+                        13 Inputs
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Assessment Status
+                    </span>
+
+                    <strong class="assessment-complete">
+
+                        <i class="fa-solid fa-circle-check"></i>
+                        Completed
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="result-side-message">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    This prediction should be interpreted together with
+                    professional medical assessment and additional clinical
+                    testing where appropriate.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="recommendation-card">
+
+        <div class="recommendation-header">
+
+            <div class="recommendation-header-icon">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Suggested Next Steps
+                </span>
+
+                <h2>
+                    General Recommendations
+                </h2>
+
+                <p>
+                    These recommendations are based on the predicted risk level
+                    and are provided for educational decision-support purposes.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="recommendation-grid">
+
+            {% for recommendation in result["recommendations"] %}
+
+                <div class="recommendation-item">
+
+                    <div class="recommendation-check">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                    <p>
+                        {{ recommendation }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="result-actions-card">
+
+        <div>
+
+            <span>
+                Continue
+            </span>
+
+            <h2>
+                What Would You Like to Do Next?
+            </h2>
+
+            <p>
+                Generate another assessment or review previously saved
+                prediction records.
+            </p>
+
+        </div>
+
+        <div class="result-actions">
+
+            <a
+                href="{{ url_for('main.prediction') }}"
+                class="btn btn-primary"
+            >
+
+                <i class="fa-solid fa-rotate"></i>
+                New Assessment
+
+            </a>
+
+            <a
+                href="{{ url_for('main.history') }}"
+                class="btn btn-outline-primary"
+            >
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                View History
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="medical-notice">
+
+        <div class="medical-notice-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                Medical Disclaimer
+            </h3>
+
+            <p>
+                This result is an AI-based estimate developed for academic and
+                decision-support purposes. It is not a medical diagnosis and
+                must not replace examination, treatment or advice from a
+                qualified healthcare professional.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const probabilityBar =
+            document.querySelector(".probability-fill");
+
+        if (probabilityBar) {
+
+            const probability = Number(
+                probabilityBar.dataset.probability
+            );
+
+            const safeProbability = Math.min(
+                100,
+                Math.max(0, probability)
+            );
+
+            probabilityBar.style.width =
+                safeProbability + "%";
+        }
+    });
+</script>
+
+{% endblock %}
